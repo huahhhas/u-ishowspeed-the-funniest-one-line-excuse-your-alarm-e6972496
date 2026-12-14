@@ -15,8 +15,10 @@ LINE = (
 
 
 def main() -> None:
-    if not 1 <= len(LINE) <= 200:
-        raise ValueError(f"entry must be 1-200 characters, got {len(LINE)}")
+    if not 1 <= len(LINE) <= 200 or not LINE.strip():
+        raise ValueError(f"entry must be 1-200 non-blank characters, got {len(LINE)}")
+    if "\n" in LINE:
+        raise ValueError("entry must be a single line")
     out = os.environ.get("ENTRY_OUTPUT", "/output/entry.txt")
     parent = os.path.dirname(out)
     if parent:
